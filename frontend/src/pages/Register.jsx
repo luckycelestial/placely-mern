@@ -54,12 +54,6 @@ export default function Register() {
           {errors.password && <p>{errors.password.message}</p>}
         </div>
 
-        <div>
-          <label htmlFor="age">Age</label>
-          <input id="age" type="number" {...register('age')} />
-          {errors.age && <p>{errors.age.message}</p>}
-        </div>
-
         <button type="submit">Register</button>
       </form>
 
