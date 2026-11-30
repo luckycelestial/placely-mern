@@ -1,35 +1,20 @@
-const express = require("express");
-const cors = require("cors");
-const app = express();
+const express = require("express")
+const cors = require("cors")
 
-app.use(cors());
-app.use(express.json());
+const connectDB = require("./config/db")
+const dotenv = require("dotenv")
+dotenv.config()
+connectDB()
 
-function logger(req, res, next) {
-    console.log(req.method, req.url);
-    next();
-}
-app.use(logger);
+const userRoutes = require("./routes/userRoutes")
 
-app.get("/users", (req, res) => {
-    res.json({ message: "All users", filters: req.query });
-});
+const app = express()
 
-app.get("/users/:id", (req, res) => {
-    res.status(200).json({ id: req.params.id });
-});
+app.use(cors)
+app.use(express.json())
 
-app.post("/users", (req, res) => {
-    const { name, email } = req.body;
-    if (!name || !email)
-        return res.status(400).json({ message: "Fields required" });
-    res.status(201).json({ name, email });
-});
+app.use("/api/users", userRoutes)
 
-app.put("/users/:id", (req, res) => res.json({ message: "Replaced" }));
-app.patch("/users/:id", (req, res) => res.json({ message: "Updated" }));
-app.delete("/users/:id", (req, res) => res.json({ message: "Deleted" }));
-
-app.listen(5000, () => {
-    console.log("Server running on port 5000");
-});
+app.listen(5001, ()=>{
+    console.log("Server running on 5001")
+})
