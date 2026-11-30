@@ -3,6 +3,7 @@ import Dashboard from './pages/student/Dashboard.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Student from './pages/student/Student.jsx'
+import Profile from './pages/student/Profile.jsx';
 
 
 
@@ -16,6 +17,8 @@ export default function App(){
          
         <Route path="/student" element={<Student />}> 
           <Route path="dashboard" element={<Dashboard />} />
+          <Route path="profile" element={<Profile />} />
+
         </Route>
 
       </Routes>  
