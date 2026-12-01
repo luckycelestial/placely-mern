@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { registerschema } from '../components/registerSchema.js';
+import API from '../components/api.js';
 
 export default function Register() {
   const navigate = useNavigate();
@@ -16,9 +17,18 @@ export default function Register() {
     resolver: zodResolver(registerschema),
   });
 
-  function onSubmit(data) {
-    localStorage.setItem('userEmail', data.email);
-    navigate('/student/dashboard');
+  async function onSubmit(data) {
+    try {
+      const response = await API.post('/api/users/register', data);
+      if (response.data.success === true) {
+        alert('Register success');
+        navigate('/');
+      } else {
+        alert(response.data.message);
+      }
+    } catch (error) {
+      alert(error.response?.data?.message || 'Registration failed');
+    }
   }
 
   return (

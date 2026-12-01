@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { loginSchema } from '../components/loginSchema.js';
+import API from '../components/api.js';
 
 export default function Login() {
   const navigate = useNavigate();
@@ -16,9 +17,16 @@ export default function Login() {
     resolver: zodResolver(loginSchema),
   });
 
-  function onSubmit(data) {
-    localStorage.setItem('userEmail', data.email);
-    navigate('/student/dashboard');
+  async function onSubmit(data) {
+    try {
+      const response = await API.post('/api/users/login', data);
+      if (response.data.success) {
+        localStorage.setItem('userEmail', response.data.data.email);
+        navigate('/student/dashboard', { state: response.data.data });
+      }
+    } catch (error) {
+      alert(error.response?.data?.message || 'Cannot connect to backend');
+    }
   }
 
   return (

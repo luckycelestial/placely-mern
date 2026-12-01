@@ -4,6 +4,7 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Student from './pages/student/Student.jsx'
 import Profile from './pages/student/Profile.jsx';
+import AdminDashboard from './pages/admin/AdminDashboard.jsx';
 
 
 
@@ -20,6 +21,7 @@ export default function App(){
           <Route path="profile" element={<Profile />} />
 
         </Route>
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
 
       </Routes>  
     </>
