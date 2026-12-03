@@ -21,8 +21,16 @@ export default function Login() {
     try {
       const response = await API.post('/api/users/login', data);
       if (response.data.success) {
-        localStorage.setItem('userEmail', response.data.data.email);
-        navigate('/student/dashboard', { state: response.data.data });
+        const user = response.data.data;
+        localStorage.setItem('token', response.data.token);
+        localStorage.setItem('userEmail', user.email);
+        localStorage.setItem('userRole', user.role);
+
+        if (user.role === 'admin') {
+          navigate('/admin/dashboard', { state: user });
+        } else {
+          navigate('/student/dashboard', { state: user });
+        }
       }
     } catch (error) {
       alert(error.response?.data?.message || 'Cannot connect to backend');
